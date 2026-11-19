@@ -35,11 +35,8 @@ in its own section. When scope is disputed later, that quote is the evidence.
 
 ## Step 3 — Check against locked business rules
 
-Read the locked rules in `.claude/flow.md`. If the request contradicts any of them:
-
-- label the card `needs-approval`; **do not** quietly implement the new behaviour
-- name the rule and where exactly it conflicts
-- draft the question asking for sign-off on changing the rule
+Read the locked rules in `.claude/flow.md`. Contradicts one? Label the card `needs-approval` and
+**do not** quietly implement it; name the rule and where it conflicts, and draft the sign-off ask.
 
 ## Step 4 — Check against cards already on the board
 
@@ -69,15 +66,17 @@ never grouped by the field under suspicion), at the unit the rule names, on ever
 
 List every remaining ambiguity. Each question must be specific, answerable in one sentence, and
 state the consequence of guessing wrong — for one that decides where data lives, the scope each
-answer buys (schema, migration, product change). Do not ask what reading the code would answer.
+answer buys (schema, migration, product change, readers counted). Do not ask what code answers.
 Each option names what exists today (grep, never a card title) and shows the requester's own
 example under it, passing or refused. A question carries the follow-ups its answer opens — who is
 told, where it lives, one record or many, its siblings, each write route it newly opens — each
 with a proposed default.
 
 Add a draft message to the requester — **in Vietnamese**, colleague tone, every question in one ask.
-**The requester or a scope owner is at the keyboard** (no mail, thread or file source)? Ask the hard
-questions now with AskUserQuestion, record who answered, and keep the draft only for what is left.
+**The requester or a scope owner is at the keyboard** (no mail, thread or file source)? Ask EVERY
+hard question now with AskUserQuestion (more than four is more rounds), record who answered, and
+keep the draft only for what is left. **A role, permission or who-does-what change** is shown as
+an actors × actions table first — every identity the app already has for that role is a row.
 
 **Greenfield floor:** brand, page list, does it transact, language/currency, asset source. Missing
 any → name the board from the request slug, marked **provisional** (§1's one sanctioned exception).

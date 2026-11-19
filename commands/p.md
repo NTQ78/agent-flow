@@ -24,26 +24,25 @@ A `needs-approval` label with no sign-off is always a stop.
 Read the real code in the affected area, and **find by grep, not by browsing**: the helper or
 predicate siblings use for the same concept, every copy of what you replace (by shape, not name),
 every sentence stating a contract you change, every FE caller of a route you gate; reuse them.
+**A safety rule every call must obey** (test mail stays internal) lives in the seam they share.
 
 ## Step 2 — UI/UX design (only when there is new FE work)
 
 **Settle the design before writing this section** — a skill only as CONVENTIONS §6 scales it; §7:
 match the existing app. Decide layout, reused components, empty/loading/error states, responsive
 behaviour. **Anything rendering conditionally: name every user path that produces it** and check
-its copy against each — no such path is the finding. **A column, chip or header item added to an
-existing table or shell states its measured slack at 375 px and the widest breakpoint.** BE-only: skip.
+its copy against each — no such path is the finding. A gate on someone else's step names how its
+actor learns it opened; a notice to act names the screen, and the control there that does it.
+**A column, chip or header item added to an existing table or shell (a new role in a matrix too)
+states its measured slack at 375 px and the widest breakpoint.** BE-only: skip.
 
 ## Step 3 — Diagram: a mermaid `flowchart` or `stateDiagram-v2`, for branching flow only
 
 ## Step 4 — Technical spec
 
-Per layer, files to **create** or **modify** with **signatures** — enough for `/s` to run unguessed:
-
-- **Domain** — entities, value objects, changed invariants
-- **Application** — command/query and handler, DTOs (every field and type)
-- **Infrastructure** — EF configuration, repositories, migration (name, columns added/changed)
-- **API** — route, HTTP verb, request/response shape, required permission
-- **FE** — components, hooks/stores, API service, routes
+Per layer, files to **create** or **modify** with **signatures**, enough for `/s` to run unguessed —
+Domain (entities, invariants) · Application (handlers; DTOs, every field typed) · Infrastructure
+(EF config; migration name, columns) · API (route, verb, shapes, permission) · FE (components, routes).
 
 **Every path, symbol, call site and screen the spec names is one you opened, with the property its
 use relies on stated** (a signature, an error or audit shape, a slot's layout, the save that
@@ -54,16 +53,17 @@ stating the same rule**. List them, or show why one is untouched. Grep-verify or
 
 Hard constraints (re-check the traps section of the project's `.claude/flow.md`):
 
-- Migrations are **additive-only**. Never drop or rename a column in use.
-- Permissions: request the minimum. Never widen a grant for convenience.
+- Migrations are **additive-only** (no drop or rename of a column in use); minimum permissions.
 - Anything whose shape an installed dependency or generator decides — a plugin's export, a class
   Tailwind emits — is **inspected, not recalled**, against one named source of truth, by signature
   (overloads, generics, optional parameters), never by name. Not installed yet? Inspect it first.
 - A new value in a shared vocabulary — enum member, status word, DTO or form field — lists every
-  reader and writer and what each does with it; the default branch is where it goes wrong. A new
-  stored pointer or rule lists each event that changes its subject (a leaver, a removal, another
-  rule applied after it) and per event: clear, keep or recompute. A value read from the URL or a
-  shared filter states its valid set, where it is coerced, and what shows for a value outside it.
+  reader and writer (mocks too) and what each does with it, every transition out of it, and what
+  the previous build does reading it; the default branch is where it goes wrong. An action gaining
+  a side effect or a wider route lists every other path to that state (drag, import, retry) and
+  each branch the old rule made unreachable; an optional update field states omitted = keep or
+  clear. A new stored pointer or rule lists each event changing its subject, per event clear, keep
+  or recompute; a URL or shared-filter value states its valid set, coercion, and out-of-set display.
 
 ## Step 5 — i18n
 

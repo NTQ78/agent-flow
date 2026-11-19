@@ -3,6 +3,41 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-11-19 — fifteenth `/retro` run: every path into and out of a new state
+
+**Counts:** 281 unpromoted (2026-08-25 → 2026-11-18): HR_APP 191, ManageTask 30, sa-ban 27, ATMedia 6, wcl-admin-timeclock 4, 23 without a project. About 238 had been left watching by the fourteenth run; 43 are new (LF-259 → LF-275, plus ATMedia LF-271). 35 promoted, 2 rejected, 244 left watching.
+
+**What the owner approved:** P1–P7, all.
+
+- **`p.md`** (110 → 110):
+  - P1, Step 4 "new value in a shared vocabulary": the readers now include mock handlers. The bullet also lists every transition OUT of the value and what the previous build does on reading it. An action that gains a side effect, or a route widened, lists every other path to the same state (drag, import, retry) and each branch the old rule made unreachable. An optional field on an update states omitted = keep or clear.
+    - Entries: F-2026-11-16-01, F-2026-11-18-LF-270-01, F-2026-11-18-LF-270-02, F-2026-11-16-06, F-2026-11-17-HR_APP-2, F-2026-11-16-03, F-2026-11-16-LF-265-3, F-2026-11-17-LF-271-06 (ATMedia), F-2026-10-07-x0900, F-2026-10-20-739, F-2026-10-27-21.
+  - P2, Step 2: a gate on someone else's step names how its actor learns it opened. A notice to act names the screen, and the control there that does it. The measured-slack rule now names "a new role in a matrix" too. Entries: F-2026-11-18-LF-274-01, F-2026-11-18-LF-274-03, F-2026-11-13-LF-261-1.
+  - P4, Step 1: a safety rule every call must obey lives in the seam the calls share, never copied into each caller. Entry: F-2026-11-18-LF-273-01, a single occurrence promoted on severity: test mail reached a real employee because 5 of 8 notifiers lacked the per-caller redirect.
+  - **Compressed to stay in budget:** the five-bullet layer list became three lines; the migration and permission constraints became one line; the example "(a leaver, a removal, …)" was dropped.
+- **`intake.md`** (110 → 109), P3, Step 7:
+  - At the keyboard, ask EVERY hard question; more than four is more rounds.
+  - A role, permission or who-does-what change is shown first as an actors × actions table, with every identity the app already has for that role as a row.
+  - A storage option states its readers, counted.
+  - **Compressed:** Step 3 went from 5 lines to 2.
+  - Entries: F-2026-11-16-LF-261-4 (a full /p+/s+/c cycle reverted), F-2026-11-16-07, F-2026-11-17-LF-271-02 (ATMedia), F-2026-11-18-LF-272-02.
+- **`ship.md`** (110 → 110), P6, Step 0: an artifact maps to a pushed commit. Run `git fetch`, then commit and push (with the owner's OK) BEFORE the build.
+  - **Compressed:** the smoke-test rollback line joined the bullet above it.
+  - Entries: F-2026-11-17-HR_APP-1, F-2026-09-03-168 (wcl-admin-timeclock). Two projects, so a structural gap.
+- **`CONVENTIONS.md`** §4 (169 → 170, at budget), P5: an editing script reads and writes bytes, and checks every anchor in every file before writing any. This rewords the existing script rule, which was broken again (a heredoc swallowed by a later redirect). Entries: F-2026-11-18-LF-270-03, F-2026-11-18-LF-272-03, F-2026-11-18-LF-275-03.
+- **HR_APP `flow.md`** (project-local, P7):
+  - A department's posts show only in the employees toolbar's position filter (F-2026-11-18-LF-272-05; never applied at /c).
+  - "Who manages" has three identities: the department list, the pinned Line Manager and the Director VN post (F-2026-11-16-07).
+- **Promoted without a diff:** 10 `missing-fact` entries verified present in HR_APP's flow.md: 11-13-01, 16-04, LF-272-01/04, LF-273-02/03, LF-274-02/04, LF-275-01/02.
+- **Rejected:**
+  - F-2026-11-18-LF-273-04: covered by p.md Step 1 "by shape, not name" and the fourteenth run's signature rule.
+  - F-2026-11-16-02: covered by p.md Step 8's locked-rules line.
+- **Watching:**
+  - REL-03-01, LF-260-1, 11-13-03, LF-265-1, LF-270-1, LF-269-3 and LF-271-04.
+  - ATMedia's facts LF-271-01/03/05: no ATMedia repo or flow.md was found on this machine.
+  - The FE full-suite flakes (noise), still waiting for an HR_APP card.
+  - About 230 older single entries.
+
 ## 2026-11-12 — fourteenth `/retro` run: inspect an API by signature, not by name
 
 **Counts:** 233 unpromoted. 231 were left watching by the thirteenth run the same morning; 2 are new (HR_APP, LF-257). 2 promoted, 1 rejected, 230 left watching.

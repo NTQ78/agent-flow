@@ -75,8 +75,9 @@ language** — a translation is not evidence.
 - For an access, permission or validation change, **map the path, not the files**: every entry
   point and right reaching the guarded state (FE gates too: menu, page guard, the query a button
   waits on), each action a newly admitted actor is then offered, and the layer that *stops* it.
-- **Board blocks, release notes and card bodies go through Write/Edit**; a script editing a file
-  runs from a FILE, by path (never a heredoc or `-c`), and its output is scanned for C0+C1 bytes.
+- **Board blocks, release notes and card bodies go through Write/Edit**; a script editing files
+  runs from a FILE, by path (never a heredoc or `-c`), reads and writes bytes, checks every anchor
+  in every file before writing any, and its output is scanned for C0+C1 bytes.
 - **A result you have not tried to falsify is not a result.** Show a check can go red before
   reading its green; try to make X happen before writing "X cannot happen" into a migration, a
   `flow.md` or a commit; a measurement is a check — an empty selector reports the product, not itself.

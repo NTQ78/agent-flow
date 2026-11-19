@@ -31,6 +31,7 @@ read the base config the artefact carries **block by block**: an environment-spe
 living in the base file needs an override on the target, named in the release block. **The tree
 can also be BEHIND production:** HEAD missing a commit the live build has is a hard stop. After a
 pull or merge, a clean merge is not evidence — for each file both sides touched, show both hold.
+**An artifact maps to a pushed commit:** `git fetch`; commit and push (owner's OK) BEFORE the build.
 
 ## 1. Close the cards
 
@@ -85,9 +86,8 @@ Execute against the chosen target. Then:
 
 - Log in, visit each affected screen, screenshot into the card's folder
 - Call a few critical endpoints, plus the new endpoint of each card. **Prove the build is the NEW
-  one** — hit a route only this batch added; a healthy old build answers 200 too
-
-A failing smoke test means rolling back per §6, not leaving it as is.
+  one** — hit a route only this batch added; a healthy old build answers 200 too. A failing smoke
+  test rolls back per §6.
 
 ## 6. Rollback notes
 
