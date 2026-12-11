@@ -20,8 +20,7 @@ Card: $ARGUMENTS — a link or `LF-N`; empty = this session's card, else the old
    names every skill considered for each item: used, or why not (owner, 2026-11-02).
 3. **Apply CONVENTIONS §7** (must not look AI-generated) to every line of UI produced.
 4. Read the traps section of `.claude/flow.md` **before building**, not after hitting an error.
-5. **Never `Write` a file you have not read in this session.** Write replaces: a file that existed
-   comes back holding only what you retyped. Read first and Edit — or Write only files you created.
+5. **Edit a file that exists; `Write` only files you created** — Write keeps only what you retyped.
 
 ## Step 0 — is anyone else in this tree?
 
@@ -43,7 +42,8 @@ order is the decision, already made against the code, and re-sorting it here dis
 Tick each item the moment it is done: `LF work <card> --done 1.2`.
 
 A migration in the tree: read the file you generated before ticking it — a command that exits
-zero proves nothing. i18n items: both locales in the same pass, never "later".
+zero proves nothing. i18n items: both locales in the same pass, never "later", then audited —
+keys no code names, a value identical in every locale, raw text left in the touched components.
 
 Keep a running build log in a scratch `.md` as you go: what was done, which files, build
 pass/fail, what broke and how it was fixed. It goes on the card at close-out.
@@ -61,8 +61,8 @@ the mechanism is not a test of the guarantee. When the deliverable renders — a
 PDF, letter — look at one specimen **before the gates**, at its extremes (narrowest width, longest
 locale): order, units, clipping, why a panel is empty. A probe check counts only once shown red.
 
-**A mock is a second implementation of the server.** Every new route gets a handler, a changed
-schema is mirrored, a mirrored guard keeps its order, and its fresh state equals its reset state.
+**A mock is a second implementation of the server.** Every new route gets a handler; a changed
+schema, side effect, guard count or accepted value is mirrored, in order; fresh state = reset state.
 
 ## When the spec is wrong
 
@@ -89,8 +89,8 @@ traps **now**; a fix outside scope or spec divergence → `missing-step`; work r
 **Before the gates, run the `simplify` skill on the card's files only** — pass the build log's file
 list, never the tree's diff (it holds others' work). It cleans; anything it would change in
 behaviour is reverted. Log what it changed (owner, 2026-11-02). Then `/code-review` over the same
-files when the card adds a write path, so its fixes land inside `/s`, not `/c`. Hunks changed after
-that review — the owner reshaping a screen, or fixes that add branches — are reviewed again.
+files when the card adds a write path, changes form state or edits a shared file (`/c` §1), so its
+fixes land in `/s`; hunks changed after it — an owner reshape, fixes adding branches — get another.
 
 **Gates are the last thing you do.** Edit anything after running them and the result you write
 into the build log describes a tree that no longer exists — re-run, or say in the log that it does.
@@ -99,9 +99,9 @@ into the build log describes a tree that no longer exists — re-run, or say in 
 card's files (it alone catches a tool rewriting line endings): a filtered 40-green once hid 8
 failures this ticket caused. Log each run to a file; a red file is another card's only once you
 show it imports nothing this card changed and name its owner; an exit naming no failed test is
-re-run once. Then walk the spec block's numbered cases one at a time and say which have a test
-and which do not: a matching count is not a mapping — "34 tests for 34 cases" was true and wrong.
-Cases with no test do not block the move, but going unmentioned does.
+re-run once. Then walk the spec block's numbered cases one at a time, naming the test or probe
+check that observes each (tag it with the case number) or saying none does — a matching count is
+not a mapping: "34 tests for 34 cases" was true and wrong. Unmentioned cases block; untested do not.
 
 Then put the build log on the card: `LF section <card> build --file <scratch.md>`,
 `LF move <card> "In progress"`, `LF tick <card> Build`.

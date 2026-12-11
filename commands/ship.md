@@ -6,8 +6,8 @@ argument-hint: card link | LF-N ... (empty = every card in Review)
 Read `~/.claude/flow/CONVENTIONS.md` first, then the project's `.claude/flow.md`.
 
 Batch: $ARGUMENTS — if empty, every card in **Review** for this project. `LF` means
-`node C:\Users\VNT\.claude\flow\lf.js`. Print the batch first — `LF-N`, title, whether it carries
-a migration — and ask which to drop, if any.
+`node C:\Users\VNT\.claude\flow\lf.js`. Print the batch — `LF-N`, title, migration or not — and
+the Done cards not yet live; ask which to drop (in one shared tree a dropped card still rides, §0).
 
 ## 0. Hard gate — no exceptions, across the whole batch
 
@@ -21,7 +21,7 @@ session (ListAgents) stops the run — join that release. Otherwise write `Relea
 tree, above all with a generated migration, blocks the artifact: name it and stop.
 
 **Then look outside the batch, because the column is a claim and the build is a fact.** Every
-other card whose build block names files that exist in the repo is shipping with you (§2). For
+other card whose build block names files that exist in the repo is shipping with you. For
 each: either it joins the batch and gets verified, or you **name it in the release block** under
 "rode along unverified". Silence is forbidden.
 
@@ -52,9 +52,9 @@ settles it, then rewrite the block with what happened.
 ## 2. Deploy — ask, do not assume
 
 Now ask the user which of three: **deploy now** (run §3–§7), **deploy by hand** (print the exact
-commands and the checklist, touch nothing), or **do not deploy** (stop here). More than one deploy
-path, or one that already ran (push-to-deploy, a migration applied at `/s`)? Name the window each
-leaves production in, inside the question.
+commands and the checklist, touch nothing), or **do not deploy** (stop here). Each option names the
+releases and migrations it carries; more than one deploy path, or one already run (push-to-deploy,
+a migration applied at `/s`)? Name the window each leaves production in, inside the question.
 
 Whichever they pick, **rewrite the release block to say so**, naming the target if one was used.
 A card in Done whose block does not say whether it is live is the one thing this command must

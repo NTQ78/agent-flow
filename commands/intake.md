@@ -23,8 +23,7 @@ to re-send or re-authenticate **before Step 5**; only if they cannot, size witho
 on the card. Resolve the project from the REQUEST, not the cwd. A link to a card already on the
 board is enriched, never re-opened (§2): add what is missing as a comment on that card.
 
-Extract the request verbatim. Keep the requester's original wording — **in their own language** —
-in its own section. When scope is disputed later, that quote is the evidence.
+Extract the request **verbatim, in the requester's own language** (§3), into its own section.
 
 ## Step 2 — Classify and strip the noise
 
@@ -50,9 +49,10 @@ is to catch work that looks small and spreads: FE screens; BE endpoints / handle
 which roles see the change; reports, exports, jobs and email templates depending on the touched
 code; every caller of a touched action; which copy of a duplicated definition the screen reads.
 
-**A claim is a hypothesis** — a named culprit, a reviewer's "two places", your own earlier report.
+**A claim is a hypothesis** — a named culprit, a reviewer's "two places", your own report or answer.
 Measure it before Impact scope inherits it: against an independent source (dates, ledger, audit —
-never grouped by the field under suspicion), at the unit the rule names, on every value shown.
+never grouped by the field under suspicion), at the unit the rule names, on every value shown. A
+claim about the code — a control, a side effect, "none exists" — cites the file:line or the grep.
 
 **Name the cards that touch the same files**, open or not, and say which must land first — then
 `git fetch` and name the remote branches and `origin/main` commits since your base that touch them.
@@ -77,6 +77,8 @@ Add a draft message to the requester — **in Vietnamese**, colleague tone, ever
 hard question now with AskUserQuestion (more than four is more rounds), record who answered, and
 keep the draft only for what is left. **A role, permission or who-does-what change** is shown as
 an actors × actions table first — every identity the app already has for that role is a row.
+**A redesign, or a drawing handed over:** ask the direction with a preview per option — keep or
+new look, which screens, match the drawing or improve on it — never with a style adjective.
 
 **Greenfield floor:** brand, page list, does it transact, language/currency, asset source. Missing
 any → name the board from the request slug, marked **provisional** (§1's one sanctioned exception).
@@ -88,7 +90,7 @@ cross-linked under Related cards. Write each body to a scratch `.md` first, then
 
 ```
 LF new <project> --title "<≤80 chars>" --desc-file <scratch.md> --column Backlog \
-  --labels "<type>,<priority>" --points <2|5|8> [--priority LOW|MEDIUM|HIGH] [--due YYYY-MM-DD] [--assignee <email>]
+  --labels "<type>" --points <2|5|8> --priority LOW|MEDIUM|HIGH [--due YYYY-MM-DD] [--assignee <email>]
 ```
 
 Open with one line that reads on the card face (§1), then these sections in order — the
@@ -105,5 +107,4 @@ a guessed N once replaced another session's Done card's tree. `/p` renumbers it 
 First append friction per CONVENTIONS §9 (a question that should have been pre-empted → `missing-step`).
 
 Print: `LF-N`, type, size, open-question count, whether rule approval is needed, and the card link.
-
 Open questions left? Say the message goes out before `/p`. Then ask: "Run `/p`?"

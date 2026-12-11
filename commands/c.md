@@ -23,18 +23,16 @@ list decides the tier; the verify block says which and why.
 or the card carries a migration or a BE change. Run the project's full declared set, one suite at a time.
 **Confined** — every changed file is a leaf nothing else imports:
 
-- **typecheck project-wide and unscoped** — the cheapest whole-app guarantee there is, and the one
-  check that still sees the files this change did not touch
+- **typecheck project-wide, unscoped** — the one check that sees files this change did not touch
 - lint and the formatter over the card's files only — never skip the formatter, it is what
   catches an editing tool rewriting line endings, which every other gate passes
 - tests **related to** those files — `vitest related --run <files>`, or the equivalent; "No test
   files found" exits 0 and is reported as *no coverage reaches these files*, never a pass
 - the production build **only** when the change adds an import, dependency, config or entry point
 
-Logs and screenshots go in `D:\Agent-Projects\<project>\LF-<n>\` (§1). **The full set is not
-skipped, only deferred:** `/ship` runs it once across the batch, where a release earns it.
-**Peers in the tree** (`/s` Step 0): note the card files' mtimes before and after the gates and
-re-run what moved; a peer's red whole-tree build is deferred to `/ship` with its files named.
+Logs and screenshots go in the card's folder (§1). **The full set is deferred, never skipped:**
+`/ship` runs it once per batch. **Peers in the tree** (`/s` Step 0): note the card files' mtimes
+around the gates and re-run what moved; a peer's red whole-tree build goes to `/ship`, files named.
 
 ## 2. Reconcile the spec against the code, then the test list
 
@@ -60,17 +58,16 @@ fix now / should fix / noted. A finding in code this card only moved past is **n
   component, each screen reading a set the card added a value to, each consumer of a changed token
   format (grep, do not recall) — screenshot, and check for console errors, 4xx/5xx requests, raw
   i18n keys (`some.key.name`), an error state shown before any input
-- **Layout is measured, never read off a screenshot**: no overflow against the emulated 375 px
-  width; at the widest breakpoint one toolbar row shares one top; no value cell clipped in the
-  longest locale. A defect in your own screenshots is fixed here, shown red first — deferring it
-  needs the owner's word; a failure in one locale×width is measured before it is called a flake
-- **Drive every locale the project ships**; screenshot the one whose strings are longest
+- **Layout is measured, never read off a screenshot**: no overflow at 375 px — in the page and in
+  each scroller or clipping box; at the widest breakpoint one toolbar row shares one top; no value
+  cell clipped in the longest locale. A defect in your own screenshots is fixed here, shown red
+  first, deferred only on the owner's word; one locale×width failing is measured before it is a flake
+- **Drive every locale the project ships** — admin-entered data too; screenshot the longest one
 - **Interactive states are verified by dispatching real input** — hover, focus, click — never by
   reading computed style off an element nobody is touching
 - When the environment cannot supply the identity the card is about, drive the branch at the
   client boundary, never by writing to the server, and **say the identity was simulated**
-- **Compare the DTO the FE calls against the API actually running.** The dev API lands after the
-  FE, so a field it does not yet return is an environment gap — confirm the FE survives it.
+- **The running API can lag the FE**: a DTO field it lacks is an environment gap the FE must survive
 - **A conditional affordance needs the state that produces it** — unreachable by use is the finding
 - **Verify the outcome, not the mechanism.** A 302 whose target bounces back is a loop; a
   page-load screenshot says nothing about the sheet, toasts and Zod messages behind a click
@@ -90,7 +87,8 @@ requester specified. Record both in the verify block.
 - **Business-logic failures** (wrong result, transition, permission): **STOP**. Measure the cause
   and which paths show it, *then* offer options and ask; the card stays In progress (§7).
 - **A fix at `/c` is new code**: before closing a finding, grep its siblings (same pattern in the
-  file, every parameter on the same input path) and re-run related tests over what it touched.
+  file, every parameter on the same input path) and re-run related tests over what it touched; a
+  fix adding a branch or state gets its own scoped `/code-review` before the verdict.
 - **A red test is a claim about the product**: find which side a person decided before making the
   assertion match. A red no card owns is raised with the owner for its own card, never parked.
 - **Record friction** per CONVENTIONS §9 — an untested case, a failure a soft gate let through.
@@ -99,6 +97,8 @@ requester specified. Record both in the verify block.
 
 Write the verdict to a scratch `.md`: pass/fail per item, gate tier and why, untested cases, spec
 divergences, review findings, slop-test result, screenshot paths, and the points re-checked.
+**Every `[ASSUMPTION]` or owner question still open is asked now** if the owner is at the
+keyboard, else it fails the card below; Review never carries "open before `/ship`".
 
 Always `LF section <card> verify --file <scratch.md>`. Then, **pass** — every item green, no
 untested case unexplained — `LF move <card> Review` and `LF tick <card> Verify`.

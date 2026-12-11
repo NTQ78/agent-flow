@@ -41,15 +41,14 @@ tick. A command deletes only what it wrote: `LF work --file` replaces `kind='wor
 else. **No command opens a second card**; `/c` writes a `defer` row on the card it is on.
 **Work the owner asks for outside any card gets a card before the first edit** (`/intake`, even
 one line) — card-less code otherwise reaches `/ship` with nothing to verify it against.
+**An owner ruling that drops or supersedes part of an open card goes into that card when made**,
+dated; strip and re-gate, or close it linked if nothing is left. The replacement is a new `/intake`.
 
 **Done means finished and verified — not necessarily deployed.** `/ship` closes the ticket, then
 asks whether to deploy, and the release block records which was chosen.
 
 `/c` failing pulls the card back to **In progress** and comments why. A board that hides a stuck
 ticket is worse than no board.
-
-Code lives in one shared tree, so a card's work reaches production with the next deploy whether or
-not its card closed: `/ship` reads the columns **plus** whether the build block's files are in the repo.
 
 ## 3. Language
 
@@ -64,8 +63,6 @@ language** — a translation is not evidence.
   warning (what is missing, what the risk is) and continue anyway.
 - `/ship`: **hard, across every card you pass it.** One of them short of **Review** → STOP for
   all. No exceptions, no override flag.
-- **Stop too when a card OUTSIDE the batch has code in the build** (§2). It deploys either way;
-  verify it into the batch, or record in the release block why it rides along.
 - `/ship` is **last but optional** — a card resting at Review is waiting, not stalled.
 - **A question whose answer decides a permission, a route, or a stored value — whether a write is
   audited, which row it lands in — is a HARD stop at `/p`**; cosmetic and copy keep the soft gate.
@@ -79,8 +76,10 @@ language** — a translation is not evidence.
   runs from a FILE, by path (never a heredoc or `-c`), reads and writes bytes, checks every anchor
   in every file before writing any, and its output is scanned for C0+C1 bytes.
 - **A result you have not tried to falsify is not a result.** Show a check can go red before
-  reading its green; try to make X happen before writing "X cannot happen" into a migration, a
-  `flow.md` or a commit; a measurement is a check — an empty selector reports the product, not itself.
+  reading its green — red for the mutation's own reason (read the detail; arrange state before any
+  cache fills), then green on restored code in the same harness. Try to make X happen before writing
+  "X cannot happen" into a migration, a `flow.md` or a commit; a measurement is a check — an empty
+  selector reports the product, not itself.
 - **Design for the second one.** A marker column, a uniqueness guard, a status flag: say what the
   second marker or the second rule looks like before choosing the shape, or the next card pays.
 

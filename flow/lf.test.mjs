@@ -4,6 +4,7 @@
 import {
   parseRef, putBlock, humanPart, SECTIONS, GATES, badByteAt, hasBlock, GATE_BLOCK,
   parseWorkTree, restoreStatus, statusOf, pickStale, pickRescue, workTree, flatTree,
+  PRIORITIES, normPriority, withoutLabel,
 } from "./lf.js";
 
 let pass = 0;
@@ -265,6 +266,23 @@ eq(
 // Phiếu này KHÔNG được thêm khối mô tả hay gate nào
 eq("SECTIONS không đổi", SECTIONS.join(","), "meta,spec,build,verify,release");
 eq("GATES không đổi", GATES.join(","), "Spec,Build,Verify,Ship");
+
+// ---------- unlabel / priority (F-2026-10-20-733, F-2026-10-13-x0987, retro 2026-12-11) ----------
+
+{
+  const r = withoutLabel(["feature", "needs-approval", "MEDIUM"], "needs-approval");
+  eq("withoutLabel: chỉ bỏ nhãn được nêu tên", r.kept.join(","), "feature,MEDIUM");
+  eq("withoutLabel: báo nhãn đã bỏ", r.removed.join(","), "needs-approval");
+  eq("withoutLabel: không phân biệt hoa thường", withoutLabel(["feature", "MEDIUM"], "medium").kept.join(","), "feature");
+  eq("withoutLabel: tên gõ hoa vẫn khớp", withoutLabel(["needs-approval"], "Needs-Approval").removed.join(","), "needs-approval");
+  eq("withoutLabel: nhãn không có → không bỏ gì", withoutLabel(["feature"], "bug").removed.length, 0);
+  eq("withoutLabel: nhãn không có → giữ nguyên", withoutLabel(["feature"], "bug").kept.join(","), "feature");
+  eq("withoutLabel: nhãn duy nhất → bộ rỗng", withoutLabel(["needs-approval"], "needs-approval").kept.length, 0);
+}
+eq("normPriority: chữ thường được chuẩn hoá", normPriority(" medium "), "MEDIUM");
+eq("normPriority: ngoài tập → null", normPriority("urgent"), null);
+eq("normPriority: rỗng → null", normPriority(undefined), null);
+eq("PRIORITIES khớp tập của server", PRIORITIES.join(","), "LOW,MEDIUM,HIGH");
 
 // ---------- kết quả ----------
 

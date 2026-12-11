@@ -13,6 +13,8 @@
  *   node lf.js section <ref> <key> --file F          → ghi ĐÈ đúng khối <key>
  *   node lf.js move    <ref> <column>
  *   node lf.js label   <ref> a,b                     → GỘP nhãn, không thay
+ *   node lf.js unlabel <ref> <nhãn>                  → bỏ ĐÚNG một nhãn, giữ các nhãn khác
+ *   node lf.js priority <ref> LOW|MEDIUM|HIGH        → đổi priority (không phải nhãn)
  *   node lf.js tick    <ref> <gate> [--force]        → Spec|Build|Verify|Ship; cần khối tương ứng
  *   node lf.js work    <ref> --file F          → đọc markdown lồng, đánh số, THAY cây việc (thẻ Done: cần --force)
  *   node lf.js work    <ref> --list            → in cây theo thứ tự số
@@ -33,6 +35,7 @@
  *      nên marker đặt ở đầu sẽ hiện nguyên văn trên mặt card.
  *   2. Nhãn luôn GỘP. PATCH /cards kèm labels xóa sạch rồi chèn lại
  *      (api/index.ts:474-492), nên "thay" đồng nghĩa với xóa nhãn của đồng đội.
+ *      `unlabel` gửi lại đủ phần còn lại — chỉ nhãn được nêu tên biến mất.
  */
 
 import fs from "node:fs";
@@ -251,7 +254,25 @@ function humanPart(desc) {
   return out.trim();
 }
 
-// ---------- nhãn ----------
+// ---------- nhãn, priority ----------
+
+// Tập server nhận (ManageTask supabase/functions/_shared/validation.ts PRIORITIES).
+const PRIORITIES = ["LOW", "MEDIUM", "HIGH"];
+
+/** "medium" → "MEDIUM"; null khi không thuộc tập server nhận. */
+function normPriority(v) {
+  const p = String(v ?? "").trim().toUpperCase();
+  return PRIORITIES.includes(p) ? p : null;
+}
+
+/** Bỏ đúng một nhãn (so tên không phân biệt hoa thường), giữ nguyên các nhãn khác. */
+function withoutLabel(names, drop) {
+  const key = String(drop ?? "").trim().toLowerCase();
+  return {
+    kept: names.filter((n) => n.toLowerCase() !== key),
+    removed: names.filter((n) => n.toLowerCase() === key),
+  };
+}
 
 async function mergeLabels(card, add) {
   const want = [...new Set([...labelNames(card), ...add])];
@@ -476,13 +497,15 @@ async function main() {
       const title = need(opt("title"), "--title là bắt buộc");
       // Board không cắt title (CardItem.tsx:95-103) — title dài kéo card cao cả chục dòng.
       if (title.length > 80) die(`Title dài ${title.length} ký tự — giữ ≤80, chi tiết để trong mô tả.`);
+      const pr = opt("priority");
+      if (pr && !normPriority(pr)) die(`--priority phải là một trong: ${PRIORITIES.join(", ")}`);
       const boardId = await ensureBoard(project);
       const out = await api("POST", "/cards", {
         boardId,
         columnName: opt("column", "Backlog"),
         title,
         description: readArg("desc-file", "desc") ?? undefined,
-        priority: opt("priority"),
+        priority: pr ? normPriority(pr) : undefined,
         storyPoints: opt("points") ? Number(opt("points")) : undefined,
         dueDate: opt("due"),
         // Mặc định giao cho chính người chạy lệnh (owner trong board.json).
@@ -564,6 +587,30 @@ async function main() {
       const { card } = await fetchCard(argv[1]);
       const all = await mergeLabels(card, names);
       console.log(`LF-${card.seq}: nhãn = ${all.join(", ")}`);
+      break;
+    }
+
+    case "unlabel": {
+      const name = need(argv[2], "Cách dùng: unlabel <ref> <nhãn>");
+      const { card } = await fetchCard(argv[1]);
+      const { kept, removed } = withoutLabel(labelNames(card), name);
+      if (!removed.length) die(`LF-${card.seq} không có nhãn "${name}" (đang có: ${labelNames(card).join(", ") || "-"}).`);
+      // PATCH labels THAY cả bộ, nên gửi lại đủ phần còn lại — chỉ nhãn được nêu tên biến mất.
+      await api("PATCH", `/cards/${card.id}`, { labels: kept });
+      const after = labelNames((await fetchCard(card.id)).card);
+      if (after.some((n) => removed.includes(n))) die(`LF-${card.seq}: server vẫn giữ nhãn "${name}".`);
+      console.log(`LF-${card.seq}: bỏ nhãn ${removed.join(", ")} — còn ${after.join(", ") || "-"}`);
+      break;
+    }
+
+    case "priority": {
+      const p = normPriority(argv[2]);
+      if (!p) die(`priority phải là một trong: ${PRIORITIES.join(", ")}`);
+      const { card } = await fetchCard(argv[1]);
+      await api("PATCH", `/cards/${card.id}`, { priority: p });
+      const after = (await fetchCard(card.id)).card.priority;
+      if (after !== p) die(`LF-${card.seq}: server trả priority ${after ?? "-"}, không phải ${p}.`);
+      console.log(`LF-${card.seq}: priority ${p}`);
       break;
     }
 
@@ -759,6 +806,7 @@ async function main() {
 export {
   parseRef, putBlock, humanPart, blockRe, badByteAt, hasBlock, GATE_BLOCK, GATES, SECTIONS, api, cfg, ensureBoard, columnId,
   parseWorkTree, restoreStatus, statusOf, pickStale, pickRescue, workTree, flatTree,
+  PRIORITIES, normPriority, withoutLabel,
 };
 
 // Chỉ chạy khi được gọi trực tiếp, để test import được các hàm thuần.

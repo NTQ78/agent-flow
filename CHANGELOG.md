@@ -3,6 +3,48 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-12-11 — sixteenth `/retro` run: what is still open when a card moves on
+
+**Counts:** 321 unpromoted (2026-08-25 → 2026-12-11): HR_APP 212, ManageTask 30, sa-ban 27, ATMedia 4, wcl-admin-timeclock 3, 45 without a project. 85 resolved this run (65 promoted on a diff, 14 verified missing-facts, 7 covered, 4 rejected), 236 left watching.
+
+**What the owner approved:** A–K, all.
+
+- **`c.md`** (110 → 110):
+  - A1, §7: every `[ASSUMPTION]` or owner question still open is asked at the verdict when the owner is at the keyboard, else it fails the card; Review never carries "open before `/ship`". Entries: F-2026-12-11-LF-295-ship3, F-2026-09-25-424 (a section built, verified, then removed at /ship), F-2026-09-28-x0668.
+  - A2, §4: overflow at 375 px is measured in each scroller or clipping box, not only the page. Entries: F-2026-11-30-LF-283-03, F-2026-11-19-LF-279-02.
+  - A3, §4: every locale is driven with admin-entered data too. Entry: F-2026-12-10-LF-295-c6, one occurrence promoted on severity (the card went back for a column, a migration and two dialogs).
+  - A4, §6: a `/c` fix adding a branch or state gets its own scoped `/code-review` before the verdict. Entry: F-2026-11-30-LF-284-06, one occurrence promoted on severity (two state bugs shipped, LF-284 reopened).
+  - **Compressed:** the typecheck bullet 2 → 1, the logs/peers paragraph 4 → 3, the DTO-lag bullet 2 → 1.
+- **`s.md`** (110 → 110):
+  - B1, close-out: `/code-review` at `/s` also when a card changes form state or edits a shared file (`/c` §1), not only for a write path. Entries: F-2026-11-17-LF-269-3, F-2026-11-30-LF-285-02.
+  - B2, close-out: each numbered case names the test or probe check observing it, tagged with the case number. Entries: F-2026-10-16-706, F-2026-12-01-LF-288-04.
+  - B3, i18n: after the pass, audit keys no code names, values identical in every locale and raw text left in the touched components. Entries: F-2026-12-10-LF-295-c4, F-2026-10-07-x0911, F-2026-11-02-LF-206-3.
+  - B4, mocks: a changed side effect, guard count or accepted value set is mirrored too. Entries: F-2026-09-25-446, F-2026-11-30-LF-287-04, F-2026-10-08-x0937, F-2026-11-05-retro16-11.
+  - **Compressed:** absolute rule 5 (2 → 1); the Write tool now refuses a file not read in the session.
+- **`intake.md`** (109 → 110, at budget):
+  - C1, Step 5: a claim about the code (a control, a side effect, "none exists") cites the file:line or the grep; "your own report" now includes your own answer. Entries: F-2026-12-02-LF-290-02, F-2026-12-02-LF-290-05 (the owner decided on the wrong fact), F-2026-11-30-LF-284-02, F-2026-12-02-LF-291-02, F-2026-11-04-retro16-06.
+  - C2, Step 7: a redesign, or a drawing handed over, gets its direction asked with a preview per option, never a style adjective. Entries: F-2026-10-16-697 (~3 h rework), F-2026-10-16-693, F-2026-12-03-LF-289-03 (two built-and-reverted rounds), F-2026-12-02-LF-289-05, F-2026-11-17-LF-271-04 (ATMedia). Two projects.
+  - C3, Step 8: `LF new` takes `--labels "<type>"` and a required `--priority`; the old template put priority in the labels, which the board refuses in lower case and which goes stale. Entries: F-2026-11-30-LF-283-01, F-2026-10-13-x0987.
+  - **Compressed:** the verbatim line 2 → 1 (CONVENTIONS §3 says it); Step 9's print and ask joined.
+- **`p.md`** (110 → 110):
+  - D1, Step 0: reworded, not added. Survey before the first round: each number, field, guard and action an option quotes, what it does and what depends on it. The rule existed since 2026-10-16 but was missed three times. Entries: F-2026-10-19-713, F-2026-10-20-746, F-2026-11-11-LF-253-01.
+  - D2, Step 4: a check-then-write names what holds the check until commit (rowversion, lock, one transaction). Entries: F-2026-11-25-LF-281-7 (deleted personal data could be revived), F-2026-10-08-x0944, F-2026-10-01-596.
+  - **Compressed:** Step 8's friction line dropped the parenthesis CONVENTIONS §9 already states.
+- **`ship.md`** (110 → 110), E: the batch print lists the Done cards not yet live and says a dropped card still rides in one shared tree; each deploy option names the releases and migrations it carries. §0's "(§2)" pointer removed with the CONVENTIONS lines it cited. Entries: F-2026-12-02-rel-02-02, F-2026-12-03-release-03, F-2026-11-12-REL-03-01, F-2026-12-03-release-02.
+- **`CONVENTIONS.md`** (170 → 169):
+  - F1, §2: an owner ruling that drops or supersedes part of an open card goes into that card when made, dated; strip and re-gate, or close it linked; the replacement is a new `/intake`. Entries: F-2026-10-01-591, F-2026-12-02-LF-290-08, F-2026-09-22-289.
+  - F2, §4: a red counts only for the mutation's own reason (detail read, state arranged before caches fill), then green on restored code in the same harness. Entries: F-2026-12-04-LF-294-10, F-2026-12-02-LF-289-11, F-2026-12-03-LF-289-02.
+  - **Deleted:** §2's "Code lives in one shared tree…" and §4's "Stop too when a card OUTSIDE the batch…". Both restated `ship.md` §0, the only stage that acts on them.
+- **`lf.js`** (H): `unlabel <ref> <name>` removes exactly one label and resends the rest (PATCH replaces the set); `priority <ref> LOW|MEDIUM|HIGH`; `new --priority` is normalised and validated before the POST. Both read back after writing. The server contract was read from ManageTask `supabase/functions/api/index.ts` and `_shared/validation.ts`. `lf.test.mjs` 102 pass; three mutations of the new helpers each turn it red. LF-295's stale `needs-approval` label was removed with it. Entries: F-2026-10-20-733, F-2026-10-13-x0987.
+- **Project files (not in this repo):**
+  - G, HR_APP `flow.md`: the census line saying production is "the operator's to query" was stale since `claude_ro` (2026-11-04); it now points at the memory's connect block and asks for one measurement set (F-2026-10-20-731, F-2026-11-13-LF-260-1, F-2026-11-30-LF-284-01, F-2026-12-03-LF-293-03). New traps: two clocks (F-2026-09-24-335-b, F-2026-11-09-LF-243-03, F-2026-11-03-LF-211-8, F-2026-12-01-LF-288-03), the bash `$-` regex (F-2026-11-30-ship-02), the 62-column payroll workbook (F-2026-12-04-LF-294-03). The two copies of the mutated-run screenshot trap merged into one.
+  - I, ATMedia: `.claude/flow.md` created at `D:\Project\FREE\ATMedia` (gitignored there) with the dev-DB-is-production and stop-`next dev`-before-build traps. Entries: F-2026-11-17-LF-271-01, -03, -05.
+- **Promoted without a diff:** 14 `missing-fact` entries verified present: sa-ban LF205-c-3, LF210-s-1/s-2/s-4/c-3/c-4, LF212-s-3/c-2; HR_APP LF-282-1, LF-283-02/04, LF-287-03, LF-288-02, LF-295-02.
+- **Covered by an existing rule:** F-2026-10-08-x0976, F-2026-10-08-x0967, F-2026-10-07-x0902, F-2026-10-07-x0887, F-2026-11-04-REL1104-2, F-2026-12-02-rel-02-04, F-2026-09-30-566.
+- **Rejected:** F-2026-10-20-751, F-2026-10-08-x0952, F-2026-10-12-x0983, F-2026-10-30-07 — stale: LF-258 widened the FE test timeouts, and four full FE runs on 2026-12-10/11 were green.
+- **Log hygiene (K):** 123 unpromoted entries off the §9 schema were normalised: `note`/`summary`/`text` → `what`, `card` → `req`, a leading `/` dropped from `stage`, 12 new ids `F-<date>-retro16-NN`. No text was lost (0 conflicts).
+- **Watching:** LF-281-2, LF-265-1, 10-07-656, LF-294-11, 08-27-126, LF-294-01, LF-270-1, LF-213-1, LF-249-8, 09-25-408, the LF-198 peer-ship entry, sa-ban e2e flakiness, a11y lint, and about 220 older singles.
+
 ## 2026-11-19 — fifteenth `/retro` run: every path into and out of a new state
 
 **Counts:** 281 unpromoted (2026-08-25 → 2026-11-18): HR_APP 191, ManageTask 30, sa-ban 27, ATMedia 6, wcl-admin-timeclock 4, 23 without a project. About 238 had been left watching by the fourteenth run; 43 are new (LF-259 → LF-275, plus ATMedia LF-271). 35 promoted, 2 rejected, 244 left watching.

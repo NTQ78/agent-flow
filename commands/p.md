@@ -14,10 +14,10 @@ Card: $ARGUMENTS — a link, or `LF-N`. If empty, this session's card, else the 
 never edit it. **A question whose answer decides a permission, a route, a stored value or
 which of two shapes the user gets is a HARD stop** (CONVENTIONS §4) — ask it, with a worked
 example per option (a named person, real dates), and do not spec past it; more than four is more
-rounds, never a downgrade. Survey what each option touches before offering it, then re-read the
-answers against each other and the locked rules, and ask what they open in the same session.
-Everything else — copy, wording, a count nobody stores — warns, continues, marks `[ASSUMPTION]`.
-A `needs-approval` label with no sign-off is always a stop.
+rounds, never a downgrade. **Before the first round, survey** each number, field, guard and action
+an option quotes (what it does, what depends on it); then re-read the answers against each other
+and the locked rules and ask now what they open. Anything else — copy, wording, a count nobody
+stores — warns, continues, marks `[ASSUMPTION]`. A `needs-approval` label with no sign-off stops.
 
 ## Step 1 — Survey the code before writing
 
@@ -64,6 +64,7 @@ Hard constraints (re-check the traps section of the project's `.claude/flow.md`)
   each branch the old rule made unreachable; an optional update field states omitted = keep or
   clear. A new stored pointer or rule lists each event changing its subject, per event clear, keep
   or recompute; a URL or shared-filter value states its valid set, coercion, and out-of-set display.
+- A check-then-write names what holds the check until commit — rowversion, lock, one transaction.
 
 ## Step 5 — i18n
 
@@ -99,9 +100,8 @@ path producing that state** — opened, or driven once (a capture or guide card 
 
 ## Step 8 — Record friction, write, close out
 
-Append friction per CONVENTIONS §9 (a code fact → `missing-fact`, into `flow.md` now). Then put
-the spec on the card: `LF section <card> spec --file <scratch.md>`, `LF move <card> Todo`,
-`LF tick <card> Spec`; `LF points <card> <n>` only when the survey disagrees with `/intake`.
+Append friction (CONVENTIONS §9), then put the spec on the card: `LF section <card> spec --file
+<f.md>`, `LF move <card> Todo`, `LF tick <card> Spec`; `LF points` only if the survey disagrees.
 
 **Put every decision a sibling card is bound by** — a stored format, a vocabulary, which surface
 owns a rule — dated, one line each, under the project's `.claude/flow.md` locked rules; cite it after.
