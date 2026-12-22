@@ -3,6 +3,26 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-12-22 — direct owner decision: a screen is proven at production size
+
+**Decision (owner, verbatim):** "hãy sửa lại UI và ghi nhớ vào agent-flow để không còn tình trạng này diễn ra nữa". It was given after the fifth layout defect the owner found by hand on one card (HR_APP LF-307, the carry-over board). Not a `/retro` run, so no clustering.
+
+**What went wrong:** every check passed on mock data with five rows and short labels. Real data (about 60 people, a 35-character department, half hours) broke five surfaces the probes never saw at that size:
+- the dialog scrolled as a whole, so Confirm and the only horizontal scrollbar were off screen;
+- header labels wrapped beside their (i);
+- the removal confirmation was one paragraph of 48 names;
+- History opened a reason box inside every row, and they piled up;
+- figures showed "18.5" in Vietnamese.
+
+The last two were on a screen one click away from the one the card changed.
+
+- **`CONVENTIONS.md` §4** (169 → 167): new bullet. A screen is proven at production size, not demo size:
+  - count the real rows and the longest stored label in the dev DB and seed the mock to match;
+  - drive every surface one click away (its confirm, History, the button that opens it);
+  - assert one scroller with the title and the primary action on screen, one-line headers, figures in the locale's format, and at most one inline editor open, else a dialog.
+  Friction: F-2026-12-22-LF-307-08, F-2026-12-22-LF-307-10, F-2026-12-22-LF-307-11.
+- **Compressed to stay in budget:** §2's Done paragraph 5 → 3 lines; §8's fenced path joined into its sentence (−4).
+
 ## 2026-12-11 — sixteenth `/retro` run: what is still open when a card moves on
 
 **Counts:** 321 unpromoted (2026-08-25 → 2026-12-11): HR_APP 212, ManageTask 30, sa-ban 27, ATMedia 4, wcl-admin-timeclock 3, 45 without a project. 85 resolved this run (65 promoted on a diff, 14 verified missing-facts, 7 covered, 4 rejected), 236 left watching.

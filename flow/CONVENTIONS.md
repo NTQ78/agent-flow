@@ -45,10 +45,8 @@ one line) — card-less code otherwise reaches `/ship` with nothing to verify it
 dated; strip and re-gate, or close it linked if nothing is left. The replacement is a new `/intake`.
 
 **Done means finished and verified — not necessarily deployed.** `/ship` closes the ticket, then
-asks whether to deploy, and the release block records which was chosen.
-
-`/c` failing pulls the card back to **In progress** and comments why. A board that hides a stuck
-ticket is worse than no board.
+asks whether to deploy, and the release block records which was chosen. `/c` failing pulls the
+card back to **In progress** and comments why: a board that hides a stuck ticket misleads.
 
 ## 3. Language
 
@@ -82,6 +80,11 @@ language** — a translation is not evidence.
   selector reports the product, not itself.
 - **Design for the second one.** A marker column, a uniqueness guard, a status flag: say what the
   second marker or the second rule looks like before choosing the shape, or the next card pays.
+- **A screen is proven at production size, not demo size** (owner, 2026-12-22, after five defects
+  found by hand on one board). Count the real rows and the longest stored label in the dev DB and
+  seed the mock to match; drive every surface one click away too (its confirm, History, the button
+  that opens it). Assert one scroller with the title and the primary action on screen, one-line
+  headers, figures in the locale's format, and at most one inline editor open — else a dialog.
 
 ## 5. Chaining
 
@@ -125,14 +128,9 @@ treats as settled. §7 governs what the agent chose, including what a skill chos
 
 ## 8. Per-project config
 
-The commands are global, so they hard-code no project detail. Details come from:
-
-```
-<project root>/.claude/flow.md
-```
-
-It declares build/test commands, how to run the app, known traps, locked business rules and
-deploy targets. It is gitignored, so **a worktree has none** — read the main checkout's
+The commands are global, so they hard-code no project detail. Details come from
+`<project root>/.claude/flow.md`: build/test commands, how to run the app, known traps, locked
+business rules and deploy targets. It is gitignored, so **a worktree has none** — read the main checkout's
 (`git worktree list`, first line). Read it by outline (`grep -n '^## '`), then only the sections
 the card needs — never whole. No such file? Offer to create it, seeded from the repo's CLAUDE.md —
 do not guess. A greenfield project has none **by design**: `/s` writes it at the end of the build.
