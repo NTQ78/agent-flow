@@ -35,7 +35,7 @@ pull or merge, a clean merge is not evidence — for each file both sides touche
 
 ## 1. Close the cards
 
-**Run the project's full declared check set once, across the whole batch**, one suite at a time,
+**Run the project's full declared check set once, across the whole batch**, through `suite.js` (§4),
 output to a file before any filter. The cards were verified on the confined set (`/c` §1); this is
 where a release pays the difference, and a failure stops the run like any other gate.
 

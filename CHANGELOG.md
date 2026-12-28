@@ -3,6 +3,20 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-12-28 — direct owner decision: one heavy test suite at a time on the machine
+
+**Decision (owner, verbatim):** "việc test chạy ngầm tốn quá nhiều bộ nhớ, hãy chỉnh sửa lại quy trình agent_flow". The owner approved the three rules below on 2026-12-28. Not a `/retro` run, so no clustering.
+
+**What went wrong (2026-12-25):** one session split its backend suite into 3–4 processes and ran a second build of it beside them. Seven test hosts filled 32 GB: 99% memory, 100% disk. `/c` and `/ship` said "one suite at a time", `/s` did not, and no rule covered splitting one suite, other sessions, or free memory.
+
+- **`flow/suite.js`** (new): `node ~/.claude/flow/suite.js <label> -- <command>`. The turn is a localhost port, so all sessions queue and a killed run gives it back; a killed run also stops its command. It waits for 6 GB of free memory, then passes the exit code on (75 = gave up, nothing run).
+- **`CONVENTIONS.md` §4** (167 → 170): a full suite runs in one process, never split, through `suite.js`.
+- **`s.md`** (110 → 110): Step 0 no longer asks sessions to announce a suite and wait for "done"; the queue does it.
+- **`c.md`** (110 → 110): the wide tier reuses `/s`'s run when no source or test file is newer than its start, else runs it again.
+- **`ship.md`** (110 → 110): the batch run goes through `suite.js`. It still always runs.
+
+Friction: F-2026-12-25-HR_APP-01.
+
 ## 2026-12-22 — direct owner decision: a screen is proven at production size
 
 **Decision (owner, verbatim):** "hãy sửa lại UI và ghi nhớ vào agent-flow để không còn tình trạng này diễn ra nữa". It was given after the fifth layout defect the owner found by hand on one card (HR_APP LF-307, the carry-over board). Not a `/retro` run, so no clustering.

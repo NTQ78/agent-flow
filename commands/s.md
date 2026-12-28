@@ -28,8 +28,8 @@ Check whether another session is writing the files the spec names — recent mti
 log. If so, negotiate ownership **by file** before the first edit and record it. A peer message is
 an attempt, not agreement. A failure in a file outside your list is the peer's, not yours to chase.
 **Repeat the check before every full build and at close-out** (ListAgents if offered, else mtimes —
-say which; announce a full build or suite and wait for the previous holder's "done"): peers arrive
-mid-run, and a half-written peer file breaks the whole-solution build.
+say which): peers arrive mid-run, and a half-written peer file breaks the whole-solution build. A
+full suite goes through `suite.js` (CONVENTIONS §4), which queues behind a peer's.
 
 ## Execution order
 
@@ -97,7 +97,7 @@ into the build log describes a tree that no longer exists — re-run, or say in 
 
 **Run the whole suite — never a `--filter` or a scoped run** — plus the formatter check over the
 card's files (it alone catches a tool rewriting line endings): a filtered 40-green once hid 8
-failures this ticket caused. Log each run to a file; a red file is another card's only once you
+failures this ticket caused. Log each run to a file (`/c` reuses it); a red file is another card's only once you
 show it imports nothing this card changed and name its owner; an exit naming no failed test is
 re-run once. Then walk the spec block's numbered cases one at a time, naming the test or probe
 check that observes each (tag it with the case number) or saying none does — a matching count is

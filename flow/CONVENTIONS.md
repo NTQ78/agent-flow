@@ -78,6 +78,9 @@ language** — a translation is not evidence.
   cache fills), then green on restored code in the same harness. Try to make X happen before writing
   "X cannot happen" into a migration, a `flow.md` or a commit; a measurement is a check — an empty
   selector reports the product, not itself.
+- **One heavy suite at a time on the machine, whichever session starts it** (owner, 2026-12-25: one
+  card's split test runs filled 32 GB). A full suite runs in ONE process, never split, through
+  `node ~/.claude/flow/suite.js <label> -- <command>`: it waits its turn, then for free memory.
 - **Design for the second one.** A marker column, a uniqueness guard, a status flag: say what the
   second marker or the second rule looks like before choosing the shape, or the next card pays.
 - **A screen is proven at production size, not demo size** (owner, 2026-12-22, after five defects

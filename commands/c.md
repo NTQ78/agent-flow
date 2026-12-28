@@ -20,12 +20,12 @@ component reaches forty files, a large leaf-page change reaches nothing. The bui
 list decides the tier; the verify block says which and why.
 
 **Wide** — a changed file is shared (UI primitives, `lib/`, hooks, i18n, config, an entry point),
-or the card carries a migration or a BE change. Run the project's full declared set, one suite at a time.
+or the card carries a migration or a BE change. The full declared set must be green on THIS code: name
+`/s`'s log and reuse it when no source or test file is newer than its start, else run it (`suite.js`).
 **Confined** — every changed file is a leaf nothing else imports:
 
 - **typecheck project-wide, unscoped** — the one check that sees files this change did not touch
-- lint and the formatter over the card's files only — never skip the formatter, it is what
-  catches an editing tool rewriting line endings, which every other gate passes
+- lint and the formatter over the card's files only (only the formatter catches rewritten line endings)
 - tests **related to** those files — `vitest related --run <files>`, or the equivalent; "No test
   files found" exits 0 and is reported as *no coverage reaches these files*, never a pass
 - the production build **only** when the change adds an import, dependency, config or entry point
