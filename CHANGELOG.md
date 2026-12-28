@@ -3,6 +3,17 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-12-28 — direct owner decision: a closed card gives its disk back
+
+**Decision (owner):** "ok" to adding a step to `/ship` that deletes a card's test builds once the card is finished, after a clean-up of drive D. Not a `/retro` run, so no clustering.
+
+**What went wrong:** every card left at least one 110 MB test build behind, and no command removed them. From August to December 2026 HR_APP collected 289 builds, 4.7 GB of test logs and several browser profiles: 33 GB, on a drive with 29 GB free.
+
+- **`flow/clean.js`** (new): `node ~/.claude/flow/clean.js <project> <folder> … [--delete]`. Without `--delete` it only lists. It reaches direct children of `D:\Agent-Projects\<project>\` and nothing else, and keeps a folder that holds a link, an open file or a note.
+- **`ship.md`** (110 → 110): §1 runs it on the cards it has just closed. Paid for by shortening the end of §2 and the final print line.
+
+Friction: F-2026-12-28-HR_APP-01.
+
 ## 2026-12-28 — direct owner decision: one heavy test suite at a time on the machine
 
 **Decision (owner, verbatim):** "việc test chạy ngầm tốn quá nhiều bộ nhớ, hãy chỉnh sửa lại quy trình agent_flow". The owner approved the three rules below on 2026-12-28. Not a `/retro` run, so no clustering.

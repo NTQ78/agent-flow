@@ -40,7 +40,9 @@ output to a file before any filter. The cards were verified on the confined set 
 where a release pays the difference, and a failure stops the run like any other gate.
 
 Then, for each card, write the release block and close it: `LF section <card> release --file
-<scratch.md>`, `LF move <card> Done`, `LF tick <card> Ship`.
+<scratch.md>`, `LF move <card> Done`, `LF tick <card> Ship`. Then free its disk: `node
+~/.claude/flow/clean.js <project> LF-<n> … --delete` drops the cards' test builds, browser profiles
+and big logs; notes, scripts and shots stay. A peer's card or a release package is never cleaned.
 
 The release block records: the date, every card in the batch, anything riding along unverified,
 whether a migration is pending, and **one bilingual changelog** for the whole release — English
@@ -57,8 +59,7 @@ releases and migrations it carries; more than one deploy path, or one already ru
 a migration applied at `/s`)? Name the window each leaves production in, inside the question.
 
 Whichever they pick, **rewrite the release block to say so**, naming the target if one was used.
-A card in Done whose block does not say whether it is live is the one thing this command must
-never produce — re-read every block at the end; a leftover `not yet` means unfinished.
+Re-read every block at the end: a leftover `not yet` means unfinished.
 
 ## 3. Target, backup, artifact
 
@@ -106,5 +107,4 @@ build and verify blocks and distil what the stages missed; do not re-observe.
 Then count entries in `~/.claude/flow/friction.jsonl` with `promoted: null`. At five or more,
 print one line: `N unpromoted friction entries — run /retro`. Nothing else.
 
-Print: cards closed with their links, whether a deploy ran and to where, whether the migration
-ran, and the smoke test result.
+Print: cards closed with links, deploy and target, migration, smoke test result, disk freed.

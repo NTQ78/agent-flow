@@ -90,6 +90,7 @@ commands/            the eight slash commands
 flow/CONVENTIONS.md  the shared spine — storage, state, gates, language, skills, anti-AI rules
 flow/FRICTION.md     promotion rules; only /retro reads it
 flow/suite.js        one heavy test suite at a time on the machine; every full suite runs through it
+flow/clean.js        frees a closed card's disk: test builds, browser profiles, big logs; lists unless --delete
 templates/           flow.md.example — redacted per-project config to copy and fill in
 sync.ps1             two-way sync with ~/.claude
 CHANGELOG.md         what each /retro run changed, and why
