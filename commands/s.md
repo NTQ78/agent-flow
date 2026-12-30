@@ -28,14 +28,13 @@ Check whether another session is writing the files the spec names — recent mti
 log. If so, negotiate ownership **by file** before the first edit and record it. A peer message is
 an attempt, not agreement. A failure in a file outside your list is the peer's, not yours to chase.
 **Repeat the check before every full build and at close-out** (ListAgents if offered, else mtimes —
-say which): peers arrive mid-run, and a half-written peer file breaks the whole-solution build. A
-full suite goes through `suite.js` (CONVENTIONS §4), which queues behind a peer's.
+say which): peers arrive mid-run, and a half-written peer file breaks the whole-solution build.
 
 ## Execution order
 
 Follow this order, and **check each part as soon as it is done** to surface errors early. Per part
 use the confined set — typecheck, plus lint and related tests over what you touched (`/c` §1).
-The full suite runs once, at close-out:
+The full suite is not `/s`'s: it runs once per card, at the end of `/c` (CONVENTIONS §4).
 
 `LF work <card> --list` prints the work tree `/p` built. **Follow its numbering exactly** — that
 order is the decision, already made against the code, and re-sorting it here discards the reason.
@@ -95,11 +94,11 @@ fixes land in `/s`; hunks changed after it — an owner reshape, fixes adding br
 **Gates are the last thing you do.** Edit anything after running them and the result you write
 into the build log describes a tree that no longer exists — re-run, or say in the log that it does.
 
-**Run the whole suite — never a `--filter` or a scoped run** — plus the formatter check over the
-card's files (it alone catches a tool rewriting line endings): a filtered 40-green once hid 8
-failures this ticket caused. Log each run to a file (`/c` reuses it); a red file is another card's only once you
-show it imports nothing this card changed and name its owner; an exit naming no failed test is
-re-run once. Then walk the spec block's numbered cases one at a time, naming the test or probe
+**The gates here are the confined set**: typecheck, build, lint, the formatter over the card's files, and
+the tests of every class or module the card touched AND of its callers — a filter on the card's own tests
+once hid 8 failures it caused. Log each run; a red file is another card's only once you show it imports
+nothing this card changed and name its owner. A screen: one probe run at 375 in the longest locale
+(`probe.js`). Then walk the spec block's numbered cases one at a time, naming the test or probe
 check that observes each (tag it with the case number) or saying none does — a matching count is
 not a mapping: "34 tests for 34 cases" was true and wrong. Unmentioned cases block; untested do not.
 

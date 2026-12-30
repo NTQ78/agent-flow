@@ -13,15 +13,15 @@ This command exists to catch **green tests over a broken app**. **The unit of ve
 build block's file list, not the working tree** — a tree carrying unrelated uncommitted work has no
 usable "current diff", so scope every file-level check and the review to that list.
 
-## 1. Gates, scaled to reach
+## 1. Gates, scaled to reach — run LAST, once
 
-Scale them to what the change can reach, **not to the card's size label**: one line in a shared
-component reaches forty files, a large leaf-page change reaches nothing. The build block's file
-list decides the tier; the verify block says which and why.
+**Order: §2 spec → §3 review → §4 walk → fix → these gates on the final code.** A fix after them means
+running them again, so nothing here starts while a finding is open; until then, only related tests.
+Scale them to what the change can reach, **not to the card's size label**; the build block's file list
+decides the tier and the verify block says which and why.
 
 **Wide** — a changed file is shared (UI primitives, `lib/`, hooks, i18n, config, an entry point),
-or the card carries a migration or a BE change. The full declared set must be green on THIS code: name
-`/s`'s log and reuse it when no source or test file is newer than its start, else run it (`suite.js`).
+or the card carries a migration or a BE change: the full declared set, suites through `suite.js`.
 **Confined** — every changed file is a leaf nothing else imports:
 
 - **typecheck project-wide, unscoped** — the one check that sees files this change did not touch
@@ -30,9 +30,8 @@ or the card carries a migration or a BE change. The full declared set must be gr
   files found" exits 0 and is reported as *no coverage reaches these files*, never a pass
 - the production build **only** when the change adds an import, dependency, config or entry point
 
-Logs and screenshots go in the card's folder (§1). **The full set is deferred, never skipped:**
-`/ship` runs it once per batch. **Peers in the tree** (`/s` Step 0): note the card files' mtimes
-around the gates and re-run what moved; a peer's red whole-tree build goes to `/ship`, files named.
+Logs go in the card's folder; name them, `/ship` reuses them. **Peers in the tree** (`/s` Step 0): note
+the card files' mtimes around the gates and re-run what moved; a peer's red build goes to `/ship`.
 
 ## 2. Reconcile the spec against the code, then the test list
 
@@ -46,29 +45,29 @@ the cases **with no test** — that matters more than the suite passing.
 
 ## 3. Code review — before the app is driven
 
-Run `/code-review` scoped to the card's files. Fold the findings into the verify block as: must
-fix now / should fix / noted. A finding in code this card only moved past is **noted, not fixed**
-— `LF work <card> --defer "…"`, never a new card. Deferred items do not block closing.
+Run `/code-review` scoped to the card's files, **and walk every guard yourself, both ways**: for each stored
+status, flag or date it reads, list what sets it, what returns the subject to normal (undo, cancel,
+reactivate, another door, another tab) and what is then offered; a state with no way out is the finding.
+Fold all into the verify block: must fix / should fix / noted. Code this card only moved past is **noted,
+not fixed** (`LF work <card> --defer "…"`, never a new card). Deferred items do not block closing.
 
 ## 4. Drive the real app (only when FE changed)
 
-- Start the app per `flow.md`. **Use the project's driver script if it has one** — rebuilding a
-  driver per card costs more than every gate; if none, write one and record it in `flow.md`
-- Log in, reach **every screen that renders what changed** — each route importing a changed
-  component, each screen reading a set the card added a value to, each consumer of a changed token
-  format (grep, do not recall) — screenshot, and check for console errors, 4xx/5xx requests, raw
-  i18n keys (`some.key.name`), an error state shown before any input
-- **Layout is measured, never read off a screenshot**: no overflow at 375 px — in the page and in
-  each scroller or clipping box; at the widest breakpoint one toolbar row shares one top; no value
-  cell clipped in the longest locale. A defect in your own screenshots is fixed here, shown red
-  first, deferred only on the owner's word; one locale×width failing is measured before it is a flake
-- **Drive every locale the project ships** — admin-entered data too; screenshot the longest one
-- **Interactive states are verified by dispatching real input** — hover, focus, click — never by
-  reading computed style off an element nobody is touching
+- **One probe per card, on the project's kit, through `probe.js`** (command in `flow.md`): its watcher
+  reports overflow, cut text, raw keys, broken values, console and request errors on every frame, so
+  your own checks are for what the card promises. No kit yet? Write one, record it in `flow.md`
+- **Walk every state a person passes, not only the happy end**, and name each to the probe, which fails on
+  one never reached: the gate or code before it, empty, loading, filled with the longest value, wrong
+  input, refused, closed elsewhere, reopened. Also **every screen that renders what changed** — each
+  route importing a changed component, each reader of a set or token the card touched (grep)
+- **Look at the pictures once per state**, at 375 and the widest: a toolbar row shares one top, the primary
+  action is in view. A defect you see is fixed here, shown red first, deferred only on the owner's word
+- **While fixing, one combination; at the end, the four `pairs`** (every two of locale, width and look meet).
+  A red is read before it is re-run; a check that never went red proves nothing (put the defect back)
+- **Interactive states take real input** (hover, focus, click), never a computed style nobody touched
 - When the environment cannot supply the identity the card is about, drive the branch at the
   client boundary, never by writing to the server, and **say the identity was simulated**
 - **The running API can lag the FE**: a DTO field it lacks is an environment gap the FE must survive
-- **A conditional affordance needs the state that produces it** — unreachable by use is the finding
 - **Verify the outcome, not the mechanism.** A 302 whose target bounces back is a loop; a
   page-load screenshot says nothing about the sheet, toasts and Zod messages behind a click
 
@@ -83,7 +82,7 @@ requester specified. Record both in the verify block.
 - **Technical failures** (wrong type, missing key, imports, lint, build config): fix, re-run,
   record. A **deployment-config** defect counts — fix it in the repo, not in a paragraph.
 - **Reproduce a failing external call standalone before changing any code.** A log line names the
-  symptom; the response body names the cause. Two timeout increases shipped against a refusal.
+  symptom; the response body names the cause.
 - **Business-logic failures** (wrong result, transition, permission): **STOP**. Measure the cause
   and which paths show it, *then* offer options and ask; the card stays In progress (§7).
 - **A fix at `/c` is new code**: before closing a finding, grep its siblings (same pattern in the

@@ -35,9 +35,9 @@ pull or merge, a clean merge is not evidence — for each file both sides touche
 
 ## 1. Close the cards
 
-**Run the project's full declared check set once, across the whole batch**, through `suite.js` (§4),
-output to a file before any filter. The cards were verified on the confined set (`/c` §1); this is
-where a release pays the difference, and a failure stops the run like any other gate.
+**The full declared set must be green on the code being released**, through `suite.js` (§4). One card, and
+no source or test file newer than `/c`'s logs, main included? Name those logs and reuse them. A batch, a
+merge or any edit since: run it once, across the whole batch. A failure stops the run like any gate.
 
 Then, for each card, write the release block and close it: `LF section <card> release --file
 <scratch.md>`, `LF move <card> Done`, `LF tick <card> Ship`. Then free its disk: `node

@@ -3,6 +3,21 @@
 What changed in the flow, why, and — for a `/retro` run — the friction entries that justified it.
 Direct decisions are recorded here too, marked as such. The raw friction log stays out of git.
 
+## 2026-12-30 — direct owner decision: checks that take less time and see more
+
+**Decision (owner, verbatim):** "sửa lại đi, hãy tối ưu tiến trình, hiện tại tôi thấy việc test quá lâu nhưng output chưa chắc chắn đã kĩ". Not a `/retro` run, so no clustering.
+
+**What went wrong (LF-309):** the full suite ran at `/s` and again at `/c` and found none of ten defects. Code review, a walk through the screens and the owner did. Browser probes had no limit: a session opened 8 at once, and ran the whole matrix again after small fixes.
+
+- **`flow/probe.js`** (new): browser probes through one queue. At most 2 browsers on the machine and one web server per run, four combinations in which every two settings meet, everything ended and counted afterwards, also when it is stopped from outside.
+- **`CONVENTIONS.md` §4** (170 → 170): the machine's budget now covers browsers and servers; each full run happens once per card, last, on the finished code.
+- **`s.md`** (110 → 109): the full suite moves out of `/s`; it runs the confined set, callers included, and one browser combination.
+- **`c.md`** (110 → 109): review, walk, fix, then the gates once. Every guard is walked both ways, and every state a person passes is visited.
+- **`ship.md`** (110 → 110): reuses `/c`'s logs for one card whose code has not moved; a batch or a merge still runs everything.
+- **`p.md`** (110 → 110): a screen's cases list its states.
+
+Friction: F-2026-12-23-LF309-c1, -c2, -c3, -c4, F-2026-12-30-HR_APP-01.
+
 ## 2026-12-28 — direct owner decision: a closed card gives its disk back
 
 **Decision (owner):** "ok" to adding a step to `/ship` that deletes a card's test builds once the card is finished, after a clean-up of drive D. Not a `/retro` run, so no clustering.

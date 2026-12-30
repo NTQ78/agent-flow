@@ -59,28 +59,28 @@ language** — a translation is not evidence.
 
 - `/intake` → `/p` → `/s` → `/c`: **soft**. If the previous stage is incomplete, print a clear
   warning (what is missing, what the risk is) and continue anyway.
-- `/ship`: **hard, across every card you pass it.** One of them short of **Review** → STOP for
-  all. No exceptions, no override flag.
-- `/ship` is **last but optional** — a card resting at Review is waiting, not stalled.
+- `/ship`: **hard, across every card you pass it** (and optional). One short of **Review** → STOP for all.
 - **A question whose answer decides a permission, a route, or a stored value — whether a write is
   audited, which row it lands in — is a HARD stop at `/p`**; cosmetic and copy keep the soft gate.
 - A step whose **precondition the project does not meet** — no test runner, no locale layer, no
   migrations, no BE — is declared `N/A` in one line with the reason, keeping any numbering a
-  later stage consumes. Never leave it blank, and never install machinery to satisfy the step.
+  later stage consumes. Never blank, and never install machinery to satisfy the step.
 - For an access, permission or validation change, **map the path, not the files**: every entry
   point and right reaching the guarded state (FE gates too: menu, page guard, the query a button
   waits on), each action a newly admitted actor is then offered, and the layer that *stops* it.
-- **Board blocks, release notes and card bodies go through Write/Edit**; a script editing files
-  runs from a FILE, by path (never a heredoc or `-c`), reads and writes bytes, checks every anchor
-  in every file before writing any, and its output is scanned for C0+C1 bytes.
+- **Board blocks, release notes and card bodies go through Write/Edit**; a script editing files runs from
+  a FILE, by path, in bytes, checks every anchor before writing any, and scans its output for C0+C1.
 - **A result you have not tried to falsify is not a result.** Show a check can go red before
   reading its green — red for the mutation's own reason (read the detail; arrange state before any
   cache fills), then green on restored code in the same harness. Try to make X happen before writing
   "X cannot happen" into a migration, a `flow.md` or a commit; a measurement is a check — an empty
   selector reports the product, not itself.
-- **One heavy suite at a time on the machine, whichever session starts it** (owner, 2026-12-25: one
-  card's split test runs filled 32 GB). A full suite runs in ONE process, never split, through
-  `node ~/.claude/flow/suite.js <label> -- <command>`: it waits its turn, then for free memory.
+- **The machine has a budget every session shares** (owner, 2026-12-25, 2026-12-30). One full suite, in
+  ONE process, never split: `node ~/.claude/flow/suite.js <label> -- <command>`. Two headless browsers and
+  one web server: `probe.js`, same folder. Both queue and end what they started; never start any by hand.
+- **Each full run happens once per card, last, on the finished code** (owner, 2026-12-30): `/c` ends with the
+  full suite and the four browser combinations, `/ship` reuses them while no file moved. Until then: related
+  tests and one combination. LF-309's full suite found none of its ten defects; reading and walking did.
 - **Design for the second one.** A marker column, a uniqueness guard, a status flag: say what the
   second marker or the second rule looks like before choosing the shape, or the next card pays.
 - **A screen is proven at production size, not demo size** (owner, 2026-12-22, after five defects

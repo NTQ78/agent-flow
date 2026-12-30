@@ -78,10 +78,10 @@ locale's existing term for a concept, and grep each touched component for raw te
 **Read the repo's CLAUDE.md and flow.md test rules first.** List every case, numbered, grouped (BE
 unit / integration / FE / edge), each input → expected result; `/c` checks exactly this list. **Cases
 cover what the feature promises, not what each function does:** the invariant functions share, the
-string the UI prints, every input shape, edit and exit beside create. **Each case names the
+string the UI prints, every input shape, edit and exit beside create; for a screen, **every state a person
+passes** (code gate, empty, longest value, refused, closed elsewhere, reopened). **Each case names the
 fixture, seeded record and signed-in identity that express it, cited file:line** — a symbol with no
-harness, an `internal` class with no `InternalsVisibleTo`, a state no user path reaches: that is the
-finding. **List the existing tests, seeds and consumers pinning the old behaviour** — grep EVERY test
+harness, a state no user path reaches: that is the finding. **List the existing tests, seeds and consumers pinning the old behaviour** — grep EVERY test
 tree (BE, FE, mock tests) for the old literal, route, method and changed field, never by test name —
 which go red, which stay as the net. No test runner, or a rule against new tests? Keep the
 numbering and write **verification steps**, each naming its method, seeded record and **the mock
